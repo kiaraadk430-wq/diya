@@ -1,0 +1,15 @@
+﻿.website-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff4fa3;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.website-button:hover {
+  background: #ff75b8;
+  transform: scale(1.05);
+}

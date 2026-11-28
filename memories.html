@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Memories | ICONICXFOUR</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8f1e7;
+      color: #171717;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 50px 30px 100px;
+    }
+
+    /* Top navigation */
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #171717;
+      font-weight: bold;
+      padding: 12px 25px;
+      border: 2px solid #171717;
+      border-radius: 30px;
+      transition: 0.3s ease;
+    }
+
+    .back:hover {
+      background: #171717;
+      color: #f8f1e7;
+    }
+
+    /* Title */
+
+    .title {
+      text-align: center;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      letter-spacing: 0.08em;
+      margin-bottom: 70px;
+    }
+
+    /* Photos */
+
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .memory {
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory img {
+      width: 85%;
+      height: 400px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .memory:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Letters button */
+
+    .letters-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 70px;
+    }
+
+    .letters-button {
+      display: inline-block;
+      padding: 25px 90px;
+      background: #ff4fa3;
+      color: white;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.15em;
+      border-radius: 50px;
+      transition: 0.3s ease;
+      box-shadow: 0 0 30px rgba(255, 79, 163, 0.35);
+    }
+
+    .letters-button:hover {
+      background: #ff75b8;
+      transform: scale(1.08);
+      box-shadow: 0 0 50px rgba(255, 79, 163, 0.65);
+    }
+
+    .letters-button:active {
+      transform: scale(0.98);
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+      .memories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Phone */
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 35px 18px 70px;
+      }
+
+      .top {
+        margin-bottom: 50px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .back {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+      }
+
+      .title {
+        font-size: 15vw;
+        margin-bottom: 50px;
+      }
+
+      .memories {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .memory img {
+        height: 450px;
+      }
+
+      .letters-button {
+        padding: 20px 55px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+  <link href="css.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Top -->
+
+    <div class="top">
+
+      <div class="logo">
+        ICONICXFOUR
+      </div>
+
+      <a href="index.html" class="back">
+        ← BACK
+      </a>
+
+    </div>
+
+    <!-- Title -->
+
+    <h1 class="title">
+      MEMORIES
+    </h1>
+
+    <!-- Photos -->
+
+    <div class="memories">
+
+      <div class="memory">
+        <img src="IMG_2617.gif" alt="Memory 1" longdesc="CUTEST PHOTOBOOTH PIC" style="height: 400px">
+      </div>
+     
+
+      <div class="memory">
+        <img src="IMG_3926.png" alt="Memory 2" height="399" longdesc="THANKS FOR COMING" width="603">
+      </div>
+
+      <div class="memory">
+        <img src="IMG_6904.jpg" alt="Memory 3" width="fit">
+      </div>
+
+      <div class="memory">
+        <img src="IMG_3189.jpg" alt="Memory 4" style="width: 100%; height: 400px">
+      </div>
+
+      <div class="memory">
+        <img src="IMG_5953.png" alt="Memory 5" style="width: 100%; height: 100%">
+      </div>
+
+      <div class="memory">
+        <img src="IMG_5952.png" alt="Memory 6" style="width: 100%; height: 100%">
+      </div>
+
+    </div>
+
+    <!-- Letters Button -->
+
+    <div class="letters-container">
+      <a href="Letters.html" class="letters-button">
+        LETTERS
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

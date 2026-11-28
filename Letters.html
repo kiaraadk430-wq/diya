@@ -1,0 +1,774 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Letters | ICONICXFOUR</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8f1e7;
+      color: #171717;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 30px 100px;
+    }
+
+    /* =========================
+       TOP NAVIGATION
+    ========================= */
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+    }
+
+    .back {
+      text-decoration: none;
+      color: #171717;
+      font-weight: bold;
+      padding: 12px 25px;
+      border: 2px solid #171717;
+      border-radius: 30px;
+      transition: 0.3s ease;
+    }
+
+    .back:hover {
+      background: #171717;
+      color: #f8f1e7;
+    }
+
+    /* =========================
+       TITLE
+    ========================= */
+
+    .title {
+      text-align: center;
+      font-size: clamp(4rem, 11vw, 9rem);
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #777;
+      margin-bottom: 70px;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================
+       ENVELOPES
+    ========================= */
+
+    .envelopes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      align-items: start;
+    }
+
+    .envelope-container {
+      text-align: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      height: 220px;
+      margin: auto;
+      cursor: pointer;
+      transition: 0.35s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-10px);
+    }
+
+    /* Envelope body */
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: #ffb6d9;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    /* Envelope bottom folds */
+
+    .envelope-body::before,
+    .envelope-body::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .envelope-body::before {
+      left: 0;
+      border-width: 0 0 140px 165px;
+      border-color: transparent transparent #ff8fc5 transparent;
+    }
+
+    .envelope-body::after {
+      right: 0;
+      border-width: 140px 0 0 165px;
+      border-color: transparent transparent transparent #ff9ccc;
+    }
+
+    /* Envelope flap */
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 165px solid transparent;
+      border-right: 165px solid transparent;
+      border-top: 120px solid #ff69b4;
+      z-index: 5;
+      transform-origin: top center;
+      transition: 0.7s ease;
+    }
+
+    /* Letter inside envelope */
+
+    .hidden-letter {
+      position: absolute;
+      width: 80%;
+      height: 85%;
+      left: 10%;
+      top: 8%;
+      background: #fffaf5;
+      border-radius: 5px;
+      z-index: 3;
+      transition: 0.7s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Heart */
+
+    .heart {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      transition: 0.4s ease;
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.15));
+    }
+
+    .envelope:hover .heart {
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    /* Envelope labels */
+
+    .envelope-label {
+      margin-top: 25px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .envelope-hint {
+      margin-top: 8px;
+      color: #999;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================
+       OPEN LETTER
+    ========================= */
+
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 241, 231, 0.96);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s ease;
+    }
+
+    .letter-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #fffaf5;
+      padding: 55px;
+      border-radius: 8px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+      transform: translateY(40px) scale(0.95);
+      transition: 0.5s ease;
+    }
+
+    .letter-overlay.active .letter-paper {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-button {
+      position: sticky;
+      float: right;
+      top: 0;
+      border: none;
+      background: #ff4fa3;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: 0.3s ease;
+    }
+
+    .close-button:hover {
+      background: #ff75b8;
+      transform: rotate(90deg);
+    }
+
+    .letter-number {
+      color: #ff4fa3;
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 0.15em;
+      margin-bottom: 15px;
+    }
+
+    .letter-paper h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.7rem;
+      margin-bottom: 30px;
+    }
+
+    .letter-paper p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: #444;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 35px;
+      color: #ff4fa3;
+      font-family: cursive;
+      font-size: 1.4rem;
+    }
+
+    /* Special pink letter */
+
+    .letter-paper.special {
+      background: #ff4fa3;
+      color: white;
+    }
+
+    .letter-paper.special .letter-number,
+    .letter-paper.special .signature {
+      color: white;
+    }
+
+    .letter-paper.special p {
+      color: white;
+    }
+
+    .letter-paper.special .close-button {
+      background: white;
+      color: #ff4fa3;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+      text-align: center;
+      margin-top: 80px;
+      color: #999;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 800px) {
+
+      .container {
+        padding: 35px 18px 70px;
+      }
+
+      .top {
+        margin-bottom: 50px;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .back {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+      }
+
+      .title {
+        font-size: 18vw;
+      }
+
+      .subtitle {
+        margin-bottom: 50px;
+      }
+
+      .envelopes {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .envelope {
+        max-width: 320px;
+      }
+
+      .letter-paper {
+        padding: 35px 25px;
+        max-height: 90vh;
+      }
+
+      .letter-paper h2 {
+        font-size: 2rem;
+      }
+
+      .letter-paper p {
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+    }
+  </style>
+  <link href="css.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- TOP NAVIGATION -->
+
+    <div class="top">
+
+      <div class="logo">
+        ICONICXFOUR
+      </div>
+
+      <a href="Memories.html" class="back">
+        ← BACK
+      </a>
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    <h1 class="title">
+      LETTERS
+    </h1>
+
+    <p class="subtitle">
+      click an envelope to open a letter ♡
+    </p>
+
+
+    <!-- =========================
+         THREE ENVELOPES
+    ========================== -->
+
+    <div class="envelopes">
+
+      <!-- ENVELOPE 1 -->
+
+      <div class="envelope-container">
+
+        <div class="envelope" onclick="openLetter(1)">
+
+          <div class="hidden-letter"></div>
+
+          <div class="envelope-body"></div>
+
+          <div class="flap"></div>
+
+          <div class="heart">
+            ♡
+          </div>
+
+        </div>
+
+        <div class="envelope-label">
+          Our Memories
+        </div>
+
+        <div class="envelope-hint">
+          for everything we have been through
+        </div>
+
+      </div>
+
+
+      <!-- ENVELOPE 2 -->
+
+      <div class="envelope-container">
+
+        <div class="envelope" onclick="openLetter(2)">
+
+          <div class="hidden-letter"></div>
+
+          <div class="envelope-body"></div>
+
+          <div class="flap"></div>
+
+          <div class="heart">
+            ♡
+          </div>
+
+        </div>
+
+        <div class="envelope-label">
+          My Best Friend and sister
+        </div>
+
+        <div class="envelope-hint">
+          You are da best
+        </div>
+
+      </div>
+
+
+      <!-- ENVELOPE 3 -->
+
+      <div class="envelope-container">
+
+        <div class="envelope" onclick="openLetter(3)">
+
+          <div class="hidden-letter"></div>
+
+          <div class="envelope-body"></div>
+
+          <div class="flap"></div>
+
+          <div class="heart">
+            ♡
+          </div>
+
+        </div>
+
+        <div class="envelope-label">
+          One More Thing...
+        </div>
+
+        <div class="envelope-hint">
+          Goodluck
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer">
+      MADE WITH LOVE ♡
+      <br>4 people countless memories
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================
+       LETTER 1
+  ================================================== -->
+
+  <div class="letter-overlay" id="letter1">
+
+    <div class="letter-paper">
+
+      <button class="close-button" onclick="closeLetter()">
+        ×
+      </button>
+
+      <div class="letter-number">
+        LETTER 01
+      </div>
+
+      <h2>
+        To the memories
+      </h2>
+
+      <p>
+Lowkey awkward help
+
+Whatever
+
+I knew u since when i was young not very cute
+
+But in skl u were my first ever friend and first every person i trusted all my secrets with
+
+At school we created so many memories
+
+esp cux we sat tgt and know each other every phase
+
+when we played 4 players game where Moe Moe used to cheat alot 😔.
+
+Endless lunch time where we did nothing but laugh till we had stomach aches,
+
+and the gossips that stayed within us and our personal life sharing sessions.
+
+Free periods where we played ludo and fighting over colors i always will fight for red
+
+The playground where we played tag with everyone.
+
+We had lots of friendships fights but it was always us four together on one side.
+
+We may have small fights but good that everything is resolved
+
+Times when we used to gossip during class and get tell off &lt;3.
+
+I m glad tht i have someone who will be with me no matter how bad i am 
+
+and thank u for tht 
+
+I hope i can be someone u can rely on too
+
+If I had the chance to relive those kic school moments, I would with no doubt.
+
+I DONT LOVE YOU AT ALL but
+
+Thank you for every laugh, every silly moment, and every memory till now. (I sound cringe send help)
+      </p>
+
+      <div class="signature">
+        — with love ♡
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================
+       LETTER 2
+  ================================================== -->
+
+  <div class="letter-overlay" id="letter2">
+
+    <div class="letter-paper">
+
+      <button class="close-button" onclick="closeLetter()">
+        ×
+      </button>
+
+      <div class="letter-number">
+        LETTER 02
+      </div>
+
+      <h2>
+        A best friend and a sister
+      </h2>
+
+      <p>
+Are u my 1 in 3 billion?
+
+No matter how many friends i ask for none of them will be like u tho
+
+U r not only my sister but also my fri depending on situation
+
+glad tht u dont blindly lead me and tell me if i m doing something wrong too
+
+I have alot to learn from u esp fri making skills :sob:
+
+We might or might not end up in same country same uni in future
+
+and thts not cux i dont want to i just dont want u to hold back to something u like
+
+esp cuz u adjust to my likens too so yea
+
+its not tht i dont wanna go with u I M EVEN MORE HAPPY TO GO WITH U
+
+As a sister i love narmatha and kritka the most u can be one of my third wife
+
+I sometimes forget u r older than me (but its just 9 days so who cares)
+
+n ik tht u r obsessed with me dont hide it
+
+and after all of things we have ever go through
+
+Thanks for being you &lt;3
+      </p>
+
+      <div class="signature">
+        — always with you ♡
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================
+       LETTER 3
+  ================================================== -->
+
+  <div class="letter-overlay" id="letter3">
+
+    <div class="letter-paper special">
+
+      <button class="close-button" onclick="closeLetter()">
+        ×
+      </button>
+
+      <div class="letter-number">
+        LETTER 03
+      </div>
+
+      <h2>
+        One more thing...
+      </h2>
+
+      <p>
+Now u r doing alvls and so goodluck for tht
+
+ill always believe in u n trust uuu
+
+all A* for alvlsss u can do ittt
+
+even if u ditch alvl i hope u can persure ur dreams in whatever way
+
+esp ur fashio design (follow ur passions too)
+
+GOODLUCK for every moment in future and in every phase of life even after unis
+
+May lead potassium never stop being ur fav elemet
+
+Be less obsessed with me tho cuz u have high competition if u want me :wink:
+
+HAVE FUN WHILE HAVING PERFECT GRADESSS
+
+AND may ur skin be more clearr (ur face isnt even tht bad)
+
+U r not preety tho :kiss:
+
+ur voice is mid too
+
+bye thts it
+ &lt;3
+
+dont miss me tho
+      </p>
+
+      <div class="signature">
+        LOTS OF LOVE FROM UR FAV KIARA ♡
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    function openLetter(number) {
+
+      const letter = document.getElementById("letter" + number);
+
+      letter.classList.add("active");
+
+      document.body.style.overflow = "hidden";
+    }
+
+
+    function closeLetter() {
+
+      const letters = document.querySelectorAll(".letter-overlay");
+
+      letters.forEach(function(letter) {
+        letter.classList.remove("active");
+      });
+
+      document.body.style.overflow = "auto";
+    }
+
+
+    /* Close when clicking outside the letter */
+
+    document.querySelectorAll(".letter-overlay").forEach(function(overlay) {
+
+      overlay.addEventListener("click", function(event) {
+
+        if (event.target === overlay) {
+          closeLetter();
+        }
+
+      });
+
+    });
+
+
+    /* Close with ESC key */
+
+    document.addEventListener("keydown", function(event) {
+
+      if (event.key === "Escape") {
+        closeLetter();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
